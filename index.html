@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Design Project</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Arial", sans-serif;
+        color: #333;
+        background-color: #f9fafc;
+        scroll-behavior: smooth;
+    }
+
+    
+    header {
+        background-color: #1e3a8a;
+        color: white;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        border-bottom: 3px solid #d4af37; 
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.6rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+    }
+
+    .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: #d4af37; 
+        transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+
+    .hero {
+        height: 100vh;
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 0 2rem;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        border-bottom: 4px solid #ef4444; 
+        display: inline-block;
+        padding-bottom: 0.5rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    .btn {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+
+    
+    section {
+        padding: 5rem 1rem;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.2rem;
+        margin-bottom: 2.5rem;
+        color: #1e3a8a;
+        position: relative;
+    }
+
+    .section-title::after {
+        content: "";
+        width: 60px;
+        height: 4px;
+        background: #d4af37; 
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    
+    .members-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+    }
+
+    .member-card {
+        background: white;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+        border-top: 5px solid #ef4444; 
+    }
+
+    .member-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .member-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden; /* makes the image circular */
+    margin: 0 auto 1rem;
+    border: 4px solid #1e3a8a; /* optional border */
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* makes the image fill the circle neatly */
+}
+
+
+    .button-group {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1rem;
+    }
+
+ 
+    .college-info {
+        background: #f0f4ff;
+        border-top: 3px solid #d4af37;
+    }
+
+    .info-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+
+    .info-card {
+        background: white;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        border-left: 4px solid #d4af37;
+    }
+
+
+    footer {
+        background: #1e3a8a;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        border-top: 3px solid #ef4444; 
+    }
+
+ 
+    @media (max-width: 600px) {
+        .hero h1 {
+            font-size: 2.2rem;
+        }
+        .btn {
+            padding: 0.6rem 1.2rem;
+        }
+        .nav-links {
+            gap: 1rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+
+<header>
+    <div class="nav-container">
+        <div class="logo">DAVAO VISION COLLEGES</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+          
+            <li><a href="college.html">About DVC</a></li>
+            <li><a href="iT.html">IT Department</a></li>
+        </ul>
+    </div>
+</header>
+
+
+<section id="home" class="hero">
+    <h1>DAVAO VISION COLLEGES</h1>
+    <p></p>
+    <div>
+        
+        <a href="college.html" class="btn">About DVC</a>
+    </div>
+</section>
+<section id="member">
+    <h2 class="section-title"> Group Member/s</h2>
+    <div class="members-grid">
+        <div class="member-card">
+            <div class="member-photo">
+                <img src="Portfolio/images/MarkCy.jpg" alt="Mark Lerio">
+            </div>
+            <h3>Lerio, Mark</h3>
+            <p>2nd Year BSIT</p>
+            <div class="button-group">
+                <a href="Portfolio/mainportfolio.html" class="btn">View Portfolio</a>
+                <a href="Portfolio/Blog.html" class="btn">Read Blog</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="college-info">
+    <h2 class="section-title">About School</h2>
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>About Davao Vision Colleges</h3>
+            <p>Learn about the history, mission, and vision of our institution</p>
+            <a href="college.html" class="btn" style="margin-top: 1rem;">Learn More</a>
+        </div>
+
+        <div class="info-card">
+            <h3>IT Department</h3>
+            <p>Explore the Information Technology department and its programs</p>
+            <a href="iT.html" class="btn" style="margin-top: 1rem;">Explore IT</a>
+        </div>
+
+        <div class="info-card">
+            <h3>Personal Blog</h3>
+            <p>Read reflections, experiences, and tech-related insights from our group members.</p>
+            <a href="Blog.html" class="btn" style="margin-top: 1rem;">Read Blog</a>
+        </div>
+    </div>
+</section>
+
+
+<footer>
+    <p>2025 Davao Vision Colleges. All rights reserved.</p>
+</footer>
+
+<script>
+    
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
